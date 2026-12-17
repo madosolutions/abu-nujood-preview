@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حداد أبواب مظلات وسواتر أبو نجود | حي السويدي - الرياض</title>
+    <!-- تحميل Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- تحميل خط Cairo من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#0f172a',
+                            slate: '#1e293b',
+                            gold: '#d97706',
+                            amber: '#f59e0b',
+                            light: '#f8fafc',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        /* تأثير ناعم للشبكة الخلفية في القسم الرئيسي */
+        .hero-pattern {
+            background-image: linear-gradient(to bottom, rgba(15, 23, 42, 0.82), rgba(15, 23, 42, 0.92)),
+                              url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        /* إخفاء أسهم حقول الأرقام */
+        input[type=number]::-webkit-inner-spin-button,
+        input[type=number]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
+        /* انتقال سلس لبطاقات المعرض */
+        .gallery-item {
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.06);
+        }
+        dialog::backdrop {
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(4px);
+        }
+        button:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-amber-500 selection:text-white">
+
+    <!-- شريط التنقل العلوي الثابت -->
+    <header class="sticky top-0 z-40 bg-slate-900/95 backdrop-blur-md border-b border-slate-800 text-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <!-- الشعار والاسم -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-amber-700 flex items-center justify-center shadow-md shadow-amber-900/30">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="font-extrabold text-base md:text-lg leading-tight group-hover:text-amber-400 transition" id="nav-short-name">ورشة أبو نجود</div>
+                        <div class="text-xs text-slate-400" id="nav-neighborhood">حي السويدي، الرياض</div>
+                    </div>
+                </a>
+
+                <!-- روابط سطح المكتب -->
+                <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-200">
+                    <a href="#home" class="hover:text-amber-400 transition">الرئيسية</a>
+                    <a href="#services" class="hover:text-amber-400 transition">الخدمات</a>
+                    <a href="#gallery" class="hover:text-amber-400 transition">المعرض</a>
+                    <a href="#calculator" class="hover:text-amber-400 transition">حاسبة التكلفة</a>
+                    <a href="#quote" class="hover:text-amber-400 transition">طلب تسعيرة</a>
+                    <a href="#location" class="hover:text-amber-400 transition">الموقع</a>
+                </nav>
+
+                <!-- زر واتساب بارز -->
+                <div class="flex items-center gap-2">
+                    <a id="nav-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold px-3.5 sm:px-5 py-2.5 rounded-xl transition shadow-md shadow-emerald-900/30">
+                        <svg class="w-4 h-4 sm:w-5 sm:h-5 fill-current" viewBox="0 0 24 24">
+                            <path d="M20.52 3.48A11.82 11.82 0 0012.06 0C5.46 0 .09 5.37.09 11.97c0 2.11.55 4.17 1.6 5.99L0 24l6.21-1.63a11.9 11.9 0 005.85 1.49h.01c6.6 0 11.97-5.37 11.97-11.97 0-3.2-1.25-6.2-3.52-8.41zM12.06 21.84h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 01-1.51-5.24c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 012.9 7c0 5.45-4.44 9.86-9.91 9.86zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.65-2.04-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+                        </svg>
+                        <span class="hidden sm:inline">تواصل واتساب</span>
+                        <span class="sm:hidden">واتساب</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- القسم الرئيسي (Hero Section) -->
+    <section id="home" class="hero-pattern text-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28 relative z-10">
+            <div class="max-w-3xl">
+                <!-- شارات عليا -->
+                <div class="flex flex-wrap items-center gap-3 mb-6">
+                    <span class="inline-flex items-center gap-1.5 bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-bold px-3.5 py-1.5 rounded-full">
+                        <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                        معاينة غير رسمية
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 bg-slate-800/80 border border-slate-700 text-slate-100 text-xs font-bold px-3.5 py-1.5 rounded-full">
+                        <span class="text-amber-400">★</span>
+                        <span id="hero-rating">4.8</span>
+                        <span class="text-slate-400 font-normal">|</span>
+                        <span id="hero-reviews">10 مراجعات على Google</span>
+                    </span>
+                </div>
+
+                <!-- العنوان الرئيسي -->
+                <h1 id="hero-title" class="text-3xl sm:text-5xl lg:text-6xl font-black leading-tight tracking-tight mb-5">
+                    حداد أبواب مظلات وسواتر أبو نجود
+                </h1>
+
+                <!-- الوصف الفرعي -->
+                <p id="hero-subtitle" class="text-base sm:text-lg text-slate-300 leading-relaxed mb-8 max-w-2xl">
+                    مظلات وسواتر وأبواب حديد في حي السويدي بالرياض. استكشف أفكار التصاميم واطلب تسعيرة تناسب مقاسات مشروعك.
+                </p>
+
+                <!-- أزرار الإجراء -->
+                <div class="flex flex-col sm:flex-row gap-3.5">
+                    <a href="#calculator"
+                       class="inline-flex items-center justify-center gap-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm sm:text-base px-7 py-4 rounded-xl transition shadow-lg shadow-amber-900/30">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                        </svg>
+                        احسب تكلفتك تقديريًا
+                    </a>
+                    <a id="hero-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center justify-center gap-2 bg-slate-800/90 hover:bg-slate-700 border border-slate-600 text-white font-bold text-sm sm:text-base px-7 py-4 rounded-xl transition">
+                        تواصل عبر واتساب
+                    </a>
+                </div>
+
+                <!-- مؤشرات ثقة سريعة -->
+                <div class="grid grid-cols-3 gap-4 mt-12 pt-8 border-t border-slate-700/60 max-w-xl">
+                    <div>
+                        <div class="text-amber-400 font-black text-xl sm:text-2xl">تصاميم</div>
+                        <div class="text-xs sm:text-sm text-slate-300 mt-0.5">متنوعة حسب احتياجك</div>
+                    </div>
+                    <div>
+                        <div class="text-amber-400 font-black text-xl sm:text-2xl">دقة</div>
+                        <div class="text-xs sm:text-sm text-slate-300 mt-0.5">في رفع المقاسات</div>
+                    </div>
+                    <div>
+                        <div class="text-amber-400 font-black text-xl sm:text-2xl">خيارات</div>
+                        <div class="text-xs sm:text-sm text-slate-300 mt-0.5">حسب المساحة والخامة</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الخدمات والمميزات -->
+    <section id="services" class="py-16 sm:py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-amber-600 font-bold text-sm tracking-wide">خدماتنا المعمارية</span>
+                <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-2">حلول حدادة عصرية تناسب المباني والفلل</h2>
+                <p class="text-slate-600 text-sm sm:text-base mt-3">استكشف خيارات تناسب واجهة منزلك أو منشأتك، واستفسر عن الخامات والتنفيذ.</p>
+            </div>
+
+            <!-- شبكة الخدمات تُبنى ديناميكيًا من CONFIG -->
+            <div id="services-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+        </div>
+    </section>
+
+    <!-- قسم معرض الأعمال القابل للتصفية -->
+    <section id="gallery" class="py-16 sm:py-20 bg-slate-50 border-t border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="text-amber-600 font-bold text-sm">نماذج التصاميم</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-2">معرض المظلات والسواتر والأبواب</h2>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-2 inline-flex items-center gap-1.5 bg-amber-50 border border-amber-200 text-amber-800 px-3 py-1.5 rounded-lg">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        صور مرجعية للأفكار والتصاميم، وليست أعمالًا موثقة للورشة.
+                    </p>
+                </div>
+
+                <!-- أزرار التصفية -->
+                <div id="gallery-filters" class="flex flex-wrap gap-2">
+                    <button data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-sm font-bold bg-slate-900 text-white transition">الكل</button>
+                    <button data-filter="مظلات" class="filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:border-amber-500 transition">مظلات</button>
+                    <button data-filter="سواتر" class="filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:border-amber-500 transition">سواتر</button>
+                    <button data-filter="أبواب" class="filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:border-amber-500 transition">أبواب</button>
+                </div>
+            </div>
+
+            <!-- شبكة الصور -->
+            <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+    </section>
+
+    <!-- الحاسبة التفاعلية للمساحة والتكلفة التقديرية -->
+    <section id="calculator" class="py-16 sm:py-24 bg-slate-900 text-white relative overflow-hidden">
+        <!-- لمسة ديكورية خلفية -->
+        <div class="absolute -top-24 -left-24 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -right-24 w-96 h-96 bg-amber-600/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="inline-block bg-amber-500/20 text-amber-400 text-xs font-bold px-3.5 py-1.5 rounded-full mb-3">أداة ذكية للعملاء</span>
+                <h2 class="text-2xl sm:text-4xl font-black">حاسبة المساحة والتسعيرة التقديرية</h2>
+                <p class="text-slate-300 text-sm sm:text-base mt-3">أدخل المقاسات التقريبية لتحصل على تصور مبدئي للتكلفة، ثم أرسلها لنا مباشرة عبر واتساب لتأكيد السعر النهائي.</p>
+            </div>
+
+            <div class="bg-slate-800/90 border border-slate-700 rounded-3xl p-6 sm:p-10 shadow-2xl">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- حقول الإدخال -->
+                    <div class="lg:col-span-7 space-y-5">
+                        <div>
+                            <label for="calc-service" class="block text-sm font-bold text-slate-200 mb-2">نوع الخدمة المطلوبة</label>
+                            <select id="calc-service" class="w-full bg-slate-900 border border-slate-600 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/30 rounded-xl px-4 py-3.5 text-white text-sm sm:text-base outline-none transition">
+                                <!-- تملأ ديناميكيًا من CONFIG -->
+                            </select>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="calc-length" class="block text-sm font-bold text-slate-200 mb-2">الطول (بالمتر)</label>
+                                <div class="relative">
+                                    <input id="calc-length" type="number" min="0.5" max="1000" step="0.1" placeholder="0"
+                                           class="w-full bg-slate-900 border border-slate-600 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/30 rounded-xl px-4 py-3.5 text-white text-base font-bold outline-none transition">
+                                    <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm">م</span>
+                                </div>
+                            </div>
+                            <div>
+                                <label for="calc-width" class="block text-sm font-bold text-slate-200 mb-2">العرض / الارتفاع (بالمتر)</label>
+                                <div class="relative">
+                                    <input id="calc-width" type="number" min="0.5" max="1000" step="0.1" placeholder="0"
+                                           class="w-full bg-slate-900 border border-slate-600 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/30 rounded-xl px-4 py-3.5 text-white text-base font-bold outline-none transition">
+                                    <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm">م</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="calc-material" class="block text-sm font-bold text-slate-200 mb-2">مستوى الخامة</label>
+                                <select id="calc-material" class="w-full bg-slate-900 border border-slate-600 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/30 rounded-xl px-4 py-3.5 text-white text-sm outline-none transition">
+                                    <option value="1">قياسي</option>
+                                    <option value="0.9">اقتصادي</option>
+                                    <option value="1.2">ممتاز</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="calc-extra" class="block text-sm font-bold text-slate-200 mb-2">إضافات افتراضية</label>
+                                <select id="calc-extra" class="w-full bg-slate-900 border border-slate-600 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/30 rounded-xl px-4 py-3.5 text-white text-sm outline-none transition">
+                                    <option value="0">بدون إضافات</option>
+                                    <option value="200">تشطيب إضافي (+200 ريال)</option>
+                                    <option value="400">تدعيم إضافي (+400 ريال)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between gap-4">
+                            <button id="calc-reset" type="button" class="text-sm text-amber-400 hover:text-amber-300 underline font-semibold transition">
+                                إعادة ضبط الحاسبة
+                            </button>
+                            <span class="text-xs text-slate-400">النطاق المسموح: 0.5 إلى 1000 متر</span>
+                        </div>
+
+                        <p class="text-xs text-slate-400 leading-relaxed bg-slate-900/60 border border-slate-700/70 p-3.5 rounded-xl">
+                            * هذه أسعار افتراضية للمعاينة وليست أسعار الورشة المعتمدة. السعر النهائي يعتمد على سماكة الحديد، نوع التغطية أو القص، ظروف الموقع، والمعاينة الميدانية.
+                        </p>
+                    </div>
+
+                    <!-- بطاقة النتيجة -->
+                    <div class="lg:col-span-5 bg-gradient-to-b from-slate-900 to-slate-950 border border-amber-500/30 rounded-2xl p-6 text-center space-y-5">
+                        <div>
+                            <div class="text-xs font-semibold text-slate-400 mb-1">المساحة الإجمالية</div>
+                            <div class="text-3xl font-black text-white">
+                                <span id="calc-area">0.0</span>
+                                <span class="text-base font-bold text-amber-400">م²</span>
+                            </div>
+                        </div>
+
+                        <div class="h-px bg-slate-800"></div>
+
+                        <div>
+                            <div class="text-xs font-semibold text-slate-400 mb-1">نطاق التكلفة التقديرية</div>
+                            <div id="calc-price-range" class="text-2xl sm:text-3xl font-black text-amber-400">
+                                0 ريال
+                            </div>
+                            <div id="calc-rate-info" class="text-xs text-slate-500 mt-1.5">
+                                (سعر المتر الافتراضي: 110 - 170 ريال)
+                            </div>
+                        </div>
+
+                        <button id="calc-whatsapp-btn" type="button" disabled
+                                class="w-full inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm sm:text-base py-4 px-5 rounded-xl transition shadow-lg shadow-emerald-900/40">
+                            <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24">
+                                <path d="M20.52 3.48A11.82 11.82 0 0012.06 0C5.46 0 .09 5.37.09 11.97c0 2.11.55 4.17 1.6 5.99L0 24l6.21-1.63a11.9 11.9 0 005.85 1.49h.01c6.6 0 11.97-5.37 11.97-11.97 0-3.2-1.25-6.2-3.52-8.41zM12.06 21.84h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 01-1.51-5.24c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 012.9 7c0 5.45-4.44 9.86-9.91 9.86zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.65-2.04-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+                            </svg>
+                            <span>مراجعة المقاسات وإرسالها عبر واتساب</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- نموذج طلب عرض سعر -->
+    <section id="quote" class="py-16 sm:py-20 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-amber-600 font-bold text-sm">خدمة سريعة</span>
+                <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-2">نموذج طلب عرض سعر</h2>
+                <p class="text-slate-600 text-sm sm:text-base mt-2">جهّز تفاصيل طلبك في رسالة واتساب، ثم راجعها قبل الإرسال.</p>
+            </div>
+
+            <form id="quote-form" class="bg-slate-50 border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm space-y-5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                        <label for="q-name" class="block text-sm font-bold text-slate-700 mb-1.5">الاسم الكريم *</label>
+                        <input id="q-name" type="text" required placeholder="مثال: خالد العتيبي"
+                               class="w-full bg-white border border-slate-300 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 rounded-xl px-4 py-3 text-sm outline-none transition">
+                    </div>
+                    <div>
+                        <label for="q-phone" class="block text-sm font-bold text-slate-700 mb-1.5">رقم الجوال *</label>
+                        <input id="q-phone" type="tel" required placeholder="05XXXXXXXX"
+                               class="w-full bg-white border border-slate-300 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 rounded-xl px-4 py-3 text-sm outline-none transition text-left" dir="ltr">
+                        <p id="q-phone-error" class="text-xs text-red-600 font-semibold mt-1 hidden">يرجى إدخال الاسم ورقم جوال سعودي صحيح (مثال: 05XXXXXXXX أو +9665XXXXXXXX).</p>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="q-service" class="block text-sm font-bold text-slate-700 mb-1.5">نوع الخدمة *</label>
+                    <select id="q-service" required
+                            class="w-full bg-white border border-slate-300 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 rounded-xl px-4 py-3 text-sm outline-none transition">
+                        <!-- تملأ ديناميكيًا من CONFIG -->
+                    </select>
+                </div>
+
+                <div>
+                    <label for="q-notes" class="block text-sm font-bold text-slate-700 mb-1.5">المقاسات التقريبية أو ملاحظات الموقع</label>
+                    <textarea id="q-notes" rows="3" placeholder="مثال: مظلة سيارتين داخل حوش في حي السويدي، المقاس التقريبي 5×6 متر..."
+                              class="w-full bg-white border border-slate-300 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 rounded-xl px-4 py-3 text-sm outline-none transition resize-none"></textarea>
+                </div>
+
+                <!-- منطقة إرفاق صورة للموقع -->
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-1.5">صورة الموقع (اختيارية، تُرفق يدويًا في واتساب)</label>
+                    <label for="q-file" class="flex flex-col items-center justify-center w-full h-28 border-2 border-dashed border-slate-300 hover:border-amber-500 rounded-xl bg-white cursor-pointer transition p-4 text-center">
+                        <svg class="w-7 h-7 text-slate-400 mb-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                        </svg>
+                        <span id="q-file-label" class="text-xs sm:text-sm text-slate-600 font-medium">اختر صورة لتذكيرك بإرفاقها في واتساب</span>
+                        <input id="q-file" type="file" accept="image/*" class="hidden">
+                    </label>
+                </div>
+
+                <button type="submit"
+                        class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm sm:text-base py-4 rounded-xl transition flex items-center justify-center gap-2 shadow-md">
+                    <span>مراجعة الطلب عبر واتساب</span>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                    </svg>
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- قسم الموقع والتواصل -->
+    <section id="location" class="py-16 sm:py-20 bg-slate-50 border-t border-slate-200/70">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white border border-slate-200 rounded-3xl p-6 sm:p-10 shadow-sm grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div class="space-y-4">
+                    <span class="text-amber-600 font-bold text-sm">موقع الورشة</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-slate-900" id="loc-business-name">حداد أبواب مظلات وسواتر أبو نجود</h2>
+                    
+                    <div class="space-y-3 pt-2 text-slate-700 text-sm sm:text-base">
+                        <div class="flex items-start gap-3">
+                            <div class="w-9 h-9 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="font-bold text-slate-900">العنوان</div>
+                                <div id="loc-address">8145 شارع عبدالملك بن هشام، حي السويدي، الرياض</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3">
+                            <div class="w-9 h-9 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="font-bold text-slate-900">رقم التواصل</div>
+                                <a id="loc-phone" href="tel:0503194587" dir="ltr" class="inline-block font-bold text-amber-600 hover:underline">0503194587</a>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3">
+                            <div class="w-9 h-9 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="font-bold text-slate-900">أوقات العمل</div>
+                                <div>يرجى الاستفسار عن المواعيد</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-3 pt-4">
+                        <a id="loc-maps-btn" href="#" target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm px-5 py-3.5 rounded-xl transition">
+                            فتح الاتجاهات في Google Maps
+                        </a>
+                        <a id="loc-call-btn" href="#"
+                           class="inline-flex items-center gap-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm px-5 py-3.5 rounded-xl transition">
+                            اتصال مباشر
+                        </a>
+                    </div>
+                </div>
+
+                <!-- بطاقة بصرية للموقع -->
+                <div class="bg-slate-900 rounded-2xl p-6 text-white flex flex-col justify-between h-full min-h-[240px] relative overflow-hidden">
+                    <div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(#f59e0b 1px, transparent 1px); background-size: 18px 18px;"></div>
+                    <div class="relative z-10">
+                        <div class="inline-flex items-center gap-2 bg-slate-800/90 border border-slate-700 px-3 py-1 rounded-full text-xs font-bold text-amber-400">
+                            <span>★</span>
+                            <span id="loc-rating-text">4.8 من 5 (10 مراجعات)</span>
+                        </div>
+                        <h3 class="text-xl font-black mt-4">موقع الورشة في حي السويدي</h3>
+                        <p class="text-slate-300 text-sm mt-2 leading-relaxed">
+                            استفسر عن إمكانية المعاينة الميدانية والخامات والألوان المناسبة لمشروعك.
+                        </p>
+                    </div>
+                    <div class="relative z-10 mt-6 pt-4 border-t border-slate-700/80 text-xs text-slate-400 flex items-center justify-between">
+                        <span>الرياض، المملكة العربية السعودية</span>
+                        <span class="text-amber-400 font-bold">السويدي</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- التذييل -->
+    <footer class="bg-slate-950 text-slate-400 py-8 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+            <div id="footer-copy">معاينة غير رسمية | حداد أبواب مظلات وسواتر أبو نجود</div>
+            <div class="text-slate-500">معاينة غير رسمية • البيانات والأسعار رهن اعتماد الورشة</div>
+        </div>
+    </footer>
+
+    <!-- زر واتساب العائم -->
+    <a id="floating-whatsapp" href="#" target="_blank" rel="noopener noreferrer" aria-label="تواصل عبر واتساب"
+       class="fixed bottom-5 left-5 z-50 w-14 h-14 bg-emerald-500 hover:bg-emerald-400 text-white rounded-full shadow-2xl shadow-emerald-900/50 flex items-center justify-center transition transform hover:scale-110">
+        <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24">
+            <path d="M20.52 3.48A11.82 11.82 0 0012.06 0C5.46 0 .09 5.37.09 11.97c0 2.11.55 4.17 1.6 5.99L0 24l6.21-1.63a11.9 11.9 0 005.85 1.49h.01c6.6 0 11.97-5.37 11.97-11.97 0-3.2-1.25-6.2-3.52-8.41zM12.06 21.84h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 01-1.51-5.24c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 012.9 7c0 5.45-4.44 9.86-9.91 9.86zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.65-2.04-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+        </svg>
+    </a>
+
+    <!-- نافذة عرض الصورة بالحجم الكامل (Lightbox) -->
+    <div id="lightbox" class="fixed inset-0 z-50 bg-slate-950/90 hidden items-center justify-center p-4" onclick="closeLightbox()">
+        <div class="relative max-w-4xl w-full bg-slate-900 rounded-2xl overflow-hidden border border-slate-700" onclick="event.stopPropagation()">
+            <button onclick="closeLightbox()" class="absolute top-3 left-3 z-10 w-9 h-9 rounded-full bg-slate-900/80 text-white hover:bg-amber-500 hover:text-slate-950 transition flex items-center justify-center font-bold">✕</button>
+            <img id="lightbox-img" src="" alt="" class="w-full max-h-[75vh] object-cover">
+            <div class="p-4 text-white flex items-center justify-between">
+                <div>
+                    <div id="lightbox-title" class="font-bold text-base"></div>
+                    <div id="lightbox-cat" class="text-xs text-amber-400"></div>
+                </div>
+                <span class="text-xs text-slate-400">صورة مرجعية للتصميم</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة مراجعة رسالة واتساب (في وضع المعاينة demo) -->
+    <dialog id="message-dialog" class="max-w-[min(540px,94vw)] w-full p-6 border border-slate-300 rounded-2xl bg-white text-slate-900 shadow-2xl" dir="rtl">
+        <h2 class="text-xl font-black mb-2">مراجعة رسالة واتساب</h2>
+        <p class="text-sm text-slate-600 mb-4 leading-relaxed">
+            هذه معاينة غير رسمية. فتح واتساب لا يرسل الرسالة تلقائيًا. لا ترسل طلبًا تجريبيًا للورشة.
+        </p>
+        <textarea id="message-text" readonly rows="8" class="w-full border border-slate-300 bg-slate-50 rounded-xl p-3 text-sm text-slate-800 outline-none"></textarea>
+        <div class="flex flex-wrap gap-2 mt-4">
+            <a id="message-link" target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl px-4 py-3 text-sm font-bold transition">فتح واتساب</a>
+            <button id="save-demo" type="button" class="bg-slate-100 hover:bg-slate-200 text-slate-900 rounded-xl px-4 py-3 text-sm font-bold transition">حفظ تجربة محلية</button>
+            <button type="button" onclick="document.getElementById('message-dialog').close()" class="border border-slate-300 hover:bg-slate-50 text-slate-700 rounded-xl px-4 py-3 text-sm font-semibold transition">إغلاق</button>
+        </div>
+        <p id="message-status" class="text-sm text-emerald-700 font-semibold mt-3" role="status"></p>
+        <button id="clear-demo" type="button" class="text-xs text-slate-500 hover:text-slate-800 underline mt-3">مسح التجارب المحفوظة</button>
+    </dialog>
+
+    <script>
+        /**
+         * =================================================================
+         * إعدادات القالب القابلة للتخصيص (CONFIG)
+         * لتغيير القالب لأي ورشة حدادة أو مقاولات أخرى، عدل القيم هنا فقط!
+         * =================================================================
+         */
+        const CONFIG = {
+            mode: "demo", // demo: معاينة الرسالة بأمان، live: فتح واتساب مباشرة
+            materialFactors: { "1": 1, "0.9": 0.9, "1.2": 1.2 },
+            businessName: "حداد أبواب مظلات وسواتر أبو نجود",
+            shortName: "ورشة أبو نجود",
+            neighborhood: "حي السويدي، الرياض",
+            address: "8145 شارع عبدالملك بن هشام، حي السويدي، الرياض",
+            phone: "0503194587",
+            whatsapp: "966503194587", // بدون علامة +
+            rating: "4.8",
+            reviewsCount: "10",
+            googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=حداد+أبو+نجود+الرياض&query_place_id=ChIJ31Daqg7c6ykRrWop__SbnJc",
+
+            // الخدمات المعروضة في قسم الخدمات
+            services: [
+                {
+                    title: "مظلات سيارات وجلسات",
+                    desc: "تصميم وتنفيذ مظلات هرمية، مخروطية، ومودرن من خامات PVC واللكسان المقاوم لأشعة الشمس الحارقة.",
+                    badge: "خيارات متعددة"
+                },
+                {
+                    title: "سواتر جدارية وخصوصية",
+                    desc: "سواتر حديد شرائح ومجدول، وبلاستيك معالج لرفع مستوى الخصوصية والأمان للفلل والاستراحات.",
+                    badge: "مقاسات دقيقة"
+                },
+                {
+                    title: "أبواب حديد وقص ليزر",
+                    desc: "أبواب رئيسية وكراجات بتصاميم قص ليزر عصرية مع دهانات حرارية مقاومة للصدأ والتقشر.",
+                    badge: "تصاميم حديثة"
+                },
+                {
+                    title: "برجولات ومستودعات",
+                    desc: "برجولات حدائق وأسطح بتصاميم خشبية وحديدية أنيقة، بالإضافة إلى أعمال الهناجر والمستودعات.",
+                    badge: "خامات متينة"
+                }
+            ],
+
+            // خيارات الحاسبة التفاعلية وأسعار المتر التقديرية بالريال السعودي
+            calculatorServices: [
+                { id: "car_shades", name: "مظلات سيارات", minPrice: 110, maxPrice: 170 },
+                { id: "fences", name: "سواتر جدارية", minPrice: 95, maxPrice: 150 },
+                { id: "laser_doors", name: "أبواب حديد وقص ليزر", minPrice: 380, maxPrice: 650 },
+                { id: "pergolas", name: "برجولات وجلسات", minPrice: 180, maxPrice: 280 }
+            ],
+
+            // صور المعرض المرجعية
+            gallery: [
+                {
+                    title: "مظلة سيارات بتصميم عصري",
+                    category: "مظلات",
+                    img: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80"
+                },
+                {
+                    title: "برجولة جلسة خارجية مودرن",
+                    category: "مظلات",
+                    img: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80"
+                },
+                {
+                    title: "ساتر جداري للخصوصية",
+                    category: "سواتر",
+                    img: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80"
+                },
+                {
+                    title: "ساتر شرائح حديد للفلل",
+                    category: "سواتر",
+                    img: "https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=800&q=80"
+                },
+                {
+                    title: "باب حديد خارجي بتصميم فاخر",
+                    category: "أبواب",
+                    img: "https://images.unsplash.com/photo-1558036117-15d82a90b9b1?auto=format&fit=crop&w=800&q=80"
+                },
+                {
+                    title: "بوابة مدخل رئيسي مودرن",
+                    category: "أبواب",
+                    img: "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=800&q=80"
+                }
+            ]
+        };
+
+        // بناء رابط واتساب جاهز
+        function buildWhatsAppUrl(message) {
+            return `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(message)}`;
+        }
+
+        // عرض نافذة مراجعة الرسالة في وضع demo أو فتح واتساب في وضع live
+        function showMessage(message) {
+            if (CONFIG.mode === 'live') {
+                window.open(buildWhatsAppUrl(message), '_blank', 'noopener,noreferrer');
+                return;
+            }
+            document.getElementById('message-text').value = message;
+            document.getElementById('message-link').href = buildWhatsAppUrl('[معاينة تجريبية - ليست طلبًا فعليًا]\n' + message);
+            document.getElementById('message-status').textContent = '';
+            document.getElementById('message-dialog').showModal();
+        }
+
+        // تعبئة بيانات النشاط الأساسية من CONFIG
+        function initBusinessData() {
+            document.title = `${CONFIG.businessName} | ${CONFIG.neighborhood}`;
+            document.getElementById('nav-short-name').textContent = CONFIG.shortName;
+            document.getElementById('nav-neighborhood').textContent = CONFIG.neighborhood;
+            document.getElementById('hero-title').textContent = CONFIG.businessName;
+            document.getElementById('hero-rating').textContent = CONFIG.rating;
+            document.getElementById('hero-reviews').textContent = `${CONFIG.reviewsCount} مراجعات على Google`;
+            document.getElementById('loc-business-name').textContent = CONFIG.businessName;
+            document.getElementById('loc-address').textContent = CONFIG.address;
+            document.getElementById('loc-phone').textContent = CONFIG.phone;
+            document.getElementById('loc-phone').href = `tel:${CONFIG.phone}`;
+            document.getElementById('loc-call-btn').href = `tel:${CONFIG.phone}`;
+            document.getElementById('loc-maps-btn').href = CONFIG.googleMapsUrl;
+            document.getElementById('loc-rating-text').textContent = `${CONFIG.rating} من 5 (${CONFIG.reviewsCount} مراجعات)`;
+            document.getElementById('footer-copy').textContent = `معاينة غير رسمية | ${CONFIG.businessName}`;
+
+            const defaultWaMsg = `السلام عليكم، تواصلت معكم عبر موقع ${CONFIG.businessName} وأرغب بالاستفسار عن خدماتكم.`;
+            const waUrl = buildWhatsAppUrl(defaultWaMsg);
+            document.getElementById('nav-whatsapp-btn').href = waUrl;
+            document.getElementById('hero-whatsapp-btn').href = waUrl;
+            document.getElementById('floating-whatsapp').href = waUrl;
+
+            ['nav-whatsapp-btn', 'hero-whatsapp-btn', 'floating-whatsapp'].forEach(id => {
+                document.getElementById(id).addEventListener('click', (e) => {
+                    if (CONFIG.mode === 'demo') {
+                        e.preventDefault();
+                        showMessage(defaultWaMsg);
+                    }
+                });
+            });
+
+            if (CONFIG.mode === 'demo') {
+                ['loc-call-btn', 'loc-phone'].forEach(id => {
+                    document.getElementById(id).addEventListener('click', (e) => {
+                        e.preventDefault();
+                        showMessage(defaultWaMsg);
+                    });
+                });
+            }
+        }
+
+        // عرض بطاقات الخدمات
+        function renderServices() {
+            const container = document.getElementById('services-grid');
+            container.innerHTML = CONFIG.services.map(srv => `
+                <div class="bg-slate-50 border border-slate-200 hover:border-amber-400 rounded-2xl p-6 transition group shadow-sm hover:shadow-md">
+                    <div class="w-12 h-12 rounded-xl bg-slate-900 group-hover:bg-amber-500 text-amber-400 group-hover:text-slate-950 flex items-center justify-center transition mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                        </svg>
+                    </div>
+                    <span class="inline-block text-[11px] font-bold bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full mb-2">${srv.badge}</span>
+                    <h3 class="text-lg font-extrabold text-slate-900 mb-2">${srv.title}</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">${srv.desc}</p>
+                </div>
+            `).join('');
+        }
+
+        // عرض معرض الأعمال مع التصفية
+        function renderGallery(filter = 'all') {
+            const grid = document.getElementById('gallery-grid');
+            const items = filter === 'all' ? CONFIG.gallery : CONFIG.gallery.filter(i => i.category === filter);
+
+            grid.innerHTML = items.map(item => `
+                <div class="gallery-item bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm cursor-pointer group"
+                     onclick="openLightbox('${item.img}', '${item.title}', '${item.category}')">
+                    <div class="aspect-[4/3] overflow-hidden bg-slate-200 relative">
+                        <img src="${item.img}" alt="${item.title}" loading="lazy"
+                             onerror="this.src='https://placehold.co/800x600/1e293b/f59e0b?text=${encodeURIComponent(item.category)}'"
+                             class="w-full h-full object-cover transition duration-500">
+                        <span class="absolute top-3 right-3 bg-slate-900/80 text-amber-400 text-xs font-bold px-3 py-1 rounded-full backdrop-blur-sm">
+                            ${item.category}
+                        </span>
+                    </div>
+                    <div class="p-4 flex items-center justify-between">
+                        <h3 class="font-bold text-slate-900 text-sm sm:text-base">${item.title}</h3>
+                        <span class="text-xs text-slate-400 group-hover:text-amber-600 transition font-semibold">معاينة ←</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // تفعيل أزرار تصفية المعرض
+        function initFilters() {
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    buttons.forEach(b => {
+                        b.classList.remove('active', 'bg-slate-900', 'text-white');
+                        b.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+                    });
+                    btn.classList.add('active', 'bg-slate-900', 'text-white');
+                    btn.classList.remove('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+                    renderGallery(btn.dataset.filter);
+                });
+            });
+        }
+
+        // Lightbox
+        function openLightbox(img, title, cat) {
+            document.getElementById('lightbox-img').src = img;
+            document.getElementById('lightbox-title').textContent = title;
+            document.getElementById('lightbox-cat').textContent = cat;
+            const lb = document.getElementById('lightbox');
+            lb.classList.remove('hidden');
+            lb.classList.add('flex');
+        }
+        function closeLightbox() {
+            const lb = document.getElementById('lightbox');
+            lb.classList.add('hidden');
+            lb.classList.remove('flex');
+        }
+
+        // تهيئة الحاسبة المتقدمة ونموذج عرض السعر
+        function initCalculatorAndForm() {
+            const calcSelect = document.getElementById('calc-service');
+            const quoteSelect = document.getElementById('q-service');
+
+            const optionsHtml = CONFIG.calculatorServices.map(s =>
+                `<option value="${s.id}">${s.name}</option>`
+            ).join('');
+            calcSelect.innerHTML = optionsHtml;
+            quoteSelect.innerHTML = optionsHtml;
+
+            const lengthInput = document.getElementById('calc-length');
+            const widthInput = document.getElementById('calc-width');
+            const materialSelect = document.getElementById('calc-material');
+            const extraSelect = document.getElementById('calc-extra');
+            const areaEl = document.getElementById('calc-area');
+            const rangeEl = document.getElementById('calc-price-range');
+            const rateEl = document.getElementById('calc-rate-info');
+            const sendBtn = document.getElementById('calc-whatsapp-btn');
+
+            function updateCalc() {
+                const srv = CONFIG.calculatorServices.find(s => s.id === calcSelect.value) || CONFIG.calculatorServices[0];
+                const l = parseFloat(lengthInput.value) || 0;
+                const w = parseFloat(widthInput.value) || 0;
+                const area = l * w;
+                const factor = CONFIG.materialFactors[materialSelect.value] || 1;
+                const extra = Number(extraSelect.value) || 0;
+
+                const valid = Number.isFinite(area) && l >= 0.5 && w >= 0.5 && l <= 1000 && w <= 1000;
+                const minTotal = valid ? Math.round(area * srv.minPrice * factor + extra) : 0;
+                const maxTotal = valid ? Math.round(area * srv.maxPrice * factor + extra) : 0;
+
+                sendBtn.disabled = !valid;
+                areaEl.textContent = valid ? area.toFixed(1) : '0.0';
+                rangeEl.textContent = valid
+                    ? `${minTotal.toLocaleString('en-US')} - ${maxTotal.toLocaleString('en-US')} ريال`
+                    : '0 ريال';
+                rateEl.textContent = `(سعر المتر الافتراضي: ${Math.round(srv.minPrice * factor)} - ${Math.round(srv.maxPrice * factor)} ريال)`;
+
+                return {
+                    srv,
+                    l,
+                    w,
+                    area,
+                    minTotal,
+                    maxTotal,
+                    valid,
+                    material: materialSelect.selectedOptions[0].textContent,
+                    extra
+                };
+            }
+
+            calcSelect.addEventListener('change', updateCalc);
+            lengthInput.addEventListener('input', updateCalc);
+            widthInput.addEventListener('input', updateCalc);
+            materialSelect.addEventListener('change', updateCalc);
+            extraSelect.addEventListener('change', updateCalc);
+
+            document.getElementById('calc-reset').addEventListener('click', () => {
+                lengthInput.value = '';
+                widthInput.value = '';
+                calcSelect.selectedIndex = 0;
+                materialSelect.value = '1';
+                extraSelect.value = '0';
+                updateCalc();
+            });
+
+            updateCalc();
+
+            // إرسال نتيجة الحاسبة عبر واتساب أو نافذة المعاينة
+            sendBtn.addEventListener('click', () => {
+                const { srv, l, w, area, minTotal, maxTotal, valid, material, extra } = updateCalc();
+                if (!valid) return;
+                const msg = `السلام عليكم ${CONFIG.shortName}،\nأرغب في عرض سعر دقيق حسب التفاصيل التالية:\n- الخدمة: ${srv.name}\n- المقاسات: ${l} م × ${w} م\n- المساحة التقريبية: ${area.toFixed(1)} م²\n- الخامة: ${material}\n- الإضافات الافتراضية: ${extra} ريال\n- النطاق التقديري من الحاسبة (غير معتمد): ${minTotal.toLocaleString('en-US')} - ${maxTotal.toLocaleString('en-US')} ريال`;
+                showMessage(msg);
+            });
+
+            // معاينة اسم الملف المرفق محليًا
+            document.getElementById('q-file').addEventListener('change', (e) => {
+                const label = document.getElementById('q-file-label');
+                if (e.target.files && e.target.files[0]) {
+                    label.textContent = `تم اختيار الصورة (تُرفق يدويًا): ${e.target.files[0].name}`;
+                    label.classList.add('text-amber-600', 'font-bold');
+                }
+            });
+
+            // إرسال نموذج عرض السعر مع التحقق من رقم الجوال السعودي
+            document.getElementById('quote-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('q-name').value.trim();
+                const phone = document.getElementById('q-phone').value.trim();
+                const phoneError = document.getElementById('q-phone-error');
+                const srv = CONFIG.calculatorServices.find(s => s.id === quoteSelect.value)?.name || quoteSelect.value;
+                const notes = document.getElementById('q-notes').value.trim();
+                const fileInput = document.getElementById('q-file');
+                const hasFile = fileInput.files && fileInput.files[0]
+                    ? '\n- سأرفق صورة الموقع يدويًا في واتساب'
+                    : '';
+
+                const normalizedPhone = phone.replace(/\s/g, '');
+                if (!name || !/^(?:05[0-9]{8}|\+?9665[0-9]{8})$/.test(normalizedPhone)) {
+                    phoneError.classList.remove('hidden');
+                    return;
+                }
+                phoneError.classList.add('hidden');
+
+                const msg = `طلب عرض سعر جديد:\n- الاسم: ${name}\n- الجوال: ${phone}\n- الخدمة المطلوبة: ${srv}\n- ملاحظات/مقاسات: ${notes || 'غير محدد'}${hasFile}`;
+                showMessage(msg);
+            });
+        }
+
+        // تشغيل التهيئة عند تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', () => {
+            initBusinessData();
+            renderServices();
+            renderGallery('all');
+            initFilters();
+            initCalculatorAndForm();
+
+            document.getElementById('save-demo').addEventListener('click', () => {
+                try {
+                    const key = 't02-demo-count';
+                    const n = Number(localStorage.getItem(key) || 0) + 1;
+                    localStorage.setItem(key, String(n));
+                    document.getElementById('message-status').textContent = `تم تسجيل تجربة محلية (${n}) دون حفظ بيانات شخصية أو إرسال طلب.`;
+                } catch (e) {
+                    document.getElementById('message-status').textContent = 'التخزين المحلي غير متاح.';
+                }
+            });
+
+            document.getElementById('clear-demo').addEventListener('click', () => {
+                try {
+                    localStorage.removeItem('t02-demo-count');
+                    document.getElementById('message-status').textContent = 'تم مسح التجارب.';
+                } catch (e) {
+                    document.getElementById('message-status').textContent = 'التخزين المحلي غير متاح.';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
