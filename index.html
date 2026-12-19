@@ -439,10 +439,12 @@
 
     <!-- التذييل -->
     <footer class="bg-slate-950 text-slate-400 py-8 border-t border-slate-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
-            <div id="footer-copy">معاينة غير رسمية | حداد أبواب مظلات وسواتر أبو نجود</div>
-            <div class="text-slate-500">معاينة غير رسمية • البيانات والأسعار رهن اعتماد الورشة</div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm">
+            <div id="footer-copy" class="text-slate-200">© 2026 حداد أبواب مظلات وسواتر أبو نجود</div>
+            <div class="text-slate-300 text-xs mt-2"><a href="https://madosolutions.github.io/mado_solutions/" target="_blank" rel="noopener noreferrer" class="mado-credit" style="color:inherit;text-decoration:underline;text-underline-offset:3px">تصميم وتطوير Mado Solutions</a></div>
+            <div class="text-slate-400 text-xs mt-3 pt-2 border-t border-slate-800">معاينة غير رسمية • البيانات والأسعار رهن اعتماد الورشة</div>
         </div>
+        <style>footer .mado-credit:hover,footer .mado-credit:focus-visible{color:#fff!important}</style>
     </footer>
 
     <!-- زر واتساب العائم -->
@@ -585,7 +587,7 @@
             document.getElementById('loc-call-btn').href = `tel:${CONFIG.phone}`;
             document.getElementById('loc-maps-btn').href = CONFIG.googleMapsUrl;
             document.getElementById('loc-rating-text').textContent = `${CONFIG.rating} من 5 (${CONFIG.reviewsCount} مراجعات)`;
-            document.getElementById('footer-copy').textContent = `معاينة غير رسمية | ${CONFIG.businessName}`;
+            document.getElementById('footer-copy').textContent = `© 2026 ${CONFIG.businessName}`;
 
             const defaultWaMsg = `السلام عليكم، تواصلت معكم عبر موقع ${CONFIG.businessName} وأرغب بالاستفسار عن خدماتكم.`;
             const waUrl = buildWhatsAppUrl(defaultWaMsg);
